@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<!-- page -->
+<title>SQL Course Trainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday, study
+   IDEA the course is itself a table: each lesson a row, each exercise a cell that fills in
+   PICTURE that table, live, with the student's progress
+   COLOUR white, emerald block, pale pink block, black
+   TYPE Schibsted Grotesk 800 + 400, system mono for code
+   LAYOUT emerald block left, course table right, pink plan band below; stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#e9f5ee);--mute:light-dark(#4c5953,#a3b8ad);--line:light-dark(#cfdcd5,#1f4030);--soft:light-dark(#eef7f2,#0a2318);--green:#00a86b;--link:light-dark(#00704a,#4fd6a0);--pink:light-dark(#ffd6e0,#4b1d2b);--bad:light-dark(#a3123a,#ff9db5);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);overflow-wrap:anywhere}
+h2{font-size:26px}
+h3{font-size:19px}
+p{margin:8px 0;max-width:70ch}
+a{color:var(--link)}
+code{font:.92em var(--mono);background:var(--soft);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.pad,nav{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.pad{padding-block:28px 44px}
+.in{max-width:1080px;margin:auto}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav a{flex:none;padding:12px 12px 10px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;border-bottom:4px solid transparent}
+nav a:first-child{margin-left:-12px}
+nav a[aria-current]{border-color:var(--green)}
+button,.btn{font:600 16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover{background:var(--soft)}
+button.main{background:var(--green);border-color:var(--green);color:#04140d}
+button.main:hover{background:#12bd7c}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.top{display:grid;grid-template-columns:minmax(0,1fr)}
+.hero{background:var(--green);color:#04140d}
+.hero .big{font-size:88px;font-weight:800;line-height:.9;letter-spacing:-.04em;margin:22px 0 4px}
+.hero .btn{background:#04140d;border-color:#04140d;color:#fff;margin-top:16px}
+.grid a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.grid a:hover b{text-decoration:underline}
+.grid b{display:block;line-height:1.25}
+.grid small,.mute{color:var(--mute);font-size:14px}
+.cells{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;width:148px}
+.cells i{width:12px;height:22px;border:1.5px solid var(--ink);border-radius:2px}
+.cells i.on{background:var(--green);border-color:var(--green)}
+.pink{background:var(--pink)}
+.plan{list-style:none;margin:14px 0 0;padding:0;columns:2;column-gap:40px}
+.plan li{break-inside:avoid;display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:8px 0}
+.plan .past{opacity:.6}
+.plan .now{font-weight:800}
+.card{border-top:2px solid var(--ink);padding:18px 0 26px}
+.lab{margin:14px 0 30px}
+.lab>p{margin-top:0}
+.lab.ok>p::before{content:"Done";background:var(--green);color:#04140d;font-weight:800;font-size:13px;padding:2px 7px;border-radius:3px;margin-right:8px}
+textarea{display:block;width:100%;font:15px/1.5 var(--mono);padding:12px;border:2px solid var(--line);border-radius:4px;background:var(--soft);color:var(--ink);resize:vertical;tab-size:2}
+textarea:focus{border-color:var(--green);outline:0}
+pre{overflow-x:auto;font:14px/1.5 var(--mono);background:var(--soft);padding:12px;border-radius:4px;margin:10px 0}
+.say{margin:10px 0 0;font-weight:600}
+.say.good{color:var(--link)}
+.say.no{color:var(--bad)}
+.hint{background:var(--pink);padding:10px 12px;border-radius:4px;margin-top:10px;white-space:pre-wrap}
+.scroll{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th{border-color:var(--ink)}
+td.null{color:var(--mute);font-style:italic}
+fieldset{border:0;padding:0;margin:0 0 24px}
+legend{font-weight:600;padding:0;margin-bottom:6px;max-width:70ch}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:4px;margin-top:6px;cursor:pointer;max-width:70ch}
+.opt:hover{background:var(--soft)}
+.opt input{margin:5px 0 0;accent-color:var(--green)}
+.opt.right{background:var(--green);border-color:var(--green);color:#04140d}
+.opt.wrong{background:var(--pink);border-color:var(--pink)}
+.tick{display:flex;gap:10px;padding:6px 0;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.rel div{border:2px solid var(--ink);border-radius:4px;padding:12px}
+.rel span{display:block;background:var(--soft);padding:6px 8px;margin-top:6px;font:13px var(--mono);overflow-wrap:anywhere}
+.join{max-width:560px;margin-top:10px}
+.join div{display:grid;grid-template-columns:1fr 1fr 84px;gap:8px;padding:9px 10px;border-bottom:2px solid var(--bg);background:var(--green);color:#04140d;font-weight:600}
+.join div.off{background:var(--soft);color:var(--mute);font-weight:400}
+.word{background:var(--green);color:#04140d;border-radius:6px;min-height:240px;display:grid;place-content:center;text-align:center;padding:24px;margin:18px 0 12px}
+.word b{font-size:clamp(28px,5vw,46px);line-height:1.1;overflow-wrap:anywhere}
+select{font:16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:8px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+@media(min-width:720px){.top{grid-template-columns:32% minmax(0,1fr)}.top .grid{padding-left:28px}.hero{padding-right:16px}.hero h1{font-size:clamp(24px,3.2vw,42px)}.hero .big{font-size:clamp(88px,13vw,190px)}}
+@media(max-width:640px){.plan{columns:1}.rel{grid-template-columns:minmax(0,1fr)}.hero .big{font-size:64px;margin-top:12px}.cells{width:74px}.cells i{width:11px;height:14px}.grid a{grid-template-columns:50px minmax(0,1fr) auto}}
+</style>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="main"><div class="pad"><h1>Databasteknik</h1><p>Loading the practice database…</p></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-asm.js"></script>
+<script src="engine.js"></script>
+<script src="lessons-1.js"></script>
+<script src="lessons-2.js"></script>
+<script src="app.js"></script>
+<!-- /page -->
+</body>
+</html>
