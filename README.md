@@ -6,7 +6,9 @@ SQL runs in your browser, so there is nothing to install.
 
 ## Start
 
-Download the repository and open `index.html` in a browser. You need an internet connection, because the SQL engine ([sql.js](https://github.com/sql-js/sql.js)) and the font load from the web.
+Open **https://ray-max1111-000.github.io/sql-course-trainer/**
+
+Or download the repository and open `index.html` in a browser. You need an internet connection, because the SQL engine ([sql.js](https://github.com/sql-js/sql.js)) and the font load from the web.
 
 ## What is in it
 
